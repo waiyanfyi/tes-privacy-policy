@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Privacy Policy for TES Coffee Shop mobile application.">
+    <title>Privacy Policy - TES Coffee Shop</title>
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=fraunces:500,600,700&family=space-grotesk:400,500,600" rel="stylesheet" />
+
+    <style>
+        :root {
+            --ink: #15120f;
+            --sand: #f7f2ea;
+            --cream: #fffdf8;
+            --sage: #dfe9df;
+            --ember: #c85a3d;
+            --sun: #f2b24d;
+            --line: rgba(21, 18, 15, 0.12);
+            --soft: rgba(21, 18, 15, 0.7);
+            --shadow: rgba(21, 18, 15, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(1200px 700px at 12% 10%, rgba(242, 178, 77, 0.16), transparent 60%),
+                radial-gradient(900px 620px at 88% 18%, rgba(200, 90, 61, 0.17), transparent 55%),
+                linear-gradient(180deg, var(--sand), #f2efe7 60%, #ebe6dc 100%);
+            min-height: 100vh;
+        }
+
+        .policy-shell {
+            width: min(1060px, 100%);
+            margin: 0 auto;
+            padding: 26px 14px 40px;
+            animation: fade-up 0.7s ease-out both;
+        }
+
+        .policy-brand {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+
+        .policy-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(21, 18, 15, 0.08);
+            letter-spacing: 0.05em;
+        }
+
+        .policy-card {
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            box-shadow: 0 24px 70px -40px var(--shadow);
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(640px 340px at -8% 10%, rgba(223, 233, 223, 0.52), transparent 65%);
+            pointer-events: none;
+        }
+
+        .policy-header,
+        .policy-grid,
+        .policy-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .policy-header {
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .policy-title {
+            margin: 0;
+            font-family: "Fraunces", "Times New Roman", serif;
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.06;
+        }
+
+        .policy-summary {
+            margin: 12px 0 0;
+            max-width: 70ch;
+            line-height: 1.72;
+            color: var(--soft);
+        }
+
+        .policy-meta {
+            margin-top: 12px;
+            font-size: 14px;
+            color: rgba(21, 18, 15, 0.64);
+        }
+
+        .policy-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .policy-section {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .policy-section h2 {
+            margin: 0 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 13px;
+            color: rgba(21, 18, 15, 0.72);
+        }
+
+        .policy-section p {
+            margin: 0;
+            line-height: 1.72;
+            color: var(--soft);
+        }
+
+        .policy-section ul {
+            margin: 0;
+            padding-left: 18px;
+            line-height: 1.72;
+            color: var(--soft);
+        }
+
+        .policy-callout {
+            margin-top: 14px;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, rgba(242, 178, 77, 0.18), rgba(200, 90, 61, 0.14));
+        }
+
+        .policy-callout strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .policy-callout p {
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        .policy-footer {
+            margin-top: 18px;
+            font-size: 13px;
+            color: rgba(21, 18, 15, 0.6);
+        }
+
+        .policy-footer a {
+            color: var(--ember);
+            text-underline-offset: 3px;
+        }
+
+        @media (min-width: 860px) {
+            .policy-shell {
+                padding: 34px 18px 48px;
+            }
+
+            .policy-card {
+                padding: 28px;
+            }
+
+            .policy-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .policy-grid .policy-section:nth-child(1),
+            .policy-grid .policy-section:nth-child(2),
+            .policy-grid .policy-section:nth-child(9) {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="policy-shell">
+        <header class="policy-brand" aria-label="Brand header">
+            <span>TES Coffee Shop</span>
+            <span class="policy-pill">Privacy Policy</span>
+        </header>
+
+        <main class="policy-card">
+            <header class="policy-header">
+                <h1 class="policy-title">Privacy Policy</h1>
+                <p class="policy-summary">
+                    This Privacy Policy explains how TES Coffee Shop collects, uses, and protects personal information
+                    when you use our mobile application. This notice is designed to meet transparency expectations for
+                    app distribution platforms including the Apple App Store and Google Play.
+                </p>
+                <p class="policy-meta">
+                    Last updated: Mar 18, 2026
+                </p>
+            </header>
+
+            <section class="policy-grid" aria-label="Privacy policy sections">
+                <article class="policy-section" aria-labelledby="collect-heading">
+                    <h2 id="collect-heading">Information We Collect</h2>
+                    <ul>
+                        <li>Account details such as your name, phone number, and email address.</li>
+                        <li>Order-related data, including order history, cart items, and payment status.</li>
+                        <li>Technical information such as device type, operating system, app version, and push token.</li>
+                        <li>Network information including IP address and approximate location from IP metadata.</li>
+                    </ul>
+                </article>
+
+                <article class="policy-section" aria-labelledby="use-heading">
+                    <h2 id="use-heading">How We Use Information</h2>
+                    <ul>
+                        <li>To process and fulfill coffee orders and related customer support requests.</li>
+                        <li>To manage login, account authentication, and secure access to your profile.</li>
+                        <li>To send transactional notifications such as order status and account alerts.</li>
+                        <li>To improve performance using analytics and usage insights.</li>
+                        <li>To detect abuse, prevent fraud, and protect app and user security.</li>
+                    </ul>
+                </article>
+
+                <article class="policy-section" aria-labelledby="third-party-heading">
+                    <h2 id="third-party-heading">Third-Party Services</h2>
+                    <p>
+                        We use third-party push notification providers, such as Pushy or Firebase Cloud Messaging,
+                        to deliver service notifications. These services may process device identifiers and push tokens
+                        to route messages to your device.
+                    </p>
+                </article>
+
+                <article class="policy-section" aria-labelledby="sharing-heading">
+                    <h2 id="sharing-heading">Data Sharing</h2>
+                    <ul>
+                        <li>We do not sell your personal data.</li>
+                        <li>We may share data with trusted service providers only to operate the app.</li>
+                        <li>We may disclose information when legally required by applicable law.</li>
+                    </ul>
+                </article>
+
+                <article class="policy-section" aria-labelledby="security-heading">
+                    <h2 id="security-heading">Data Security</h2>
+                    <p>
+                        We apply reasonable technical and organizational safeguards to protect personal data,
+                        including access control, secure transmission practices, and monitoring to reduce unauthorized
+                        access, disclosure, or misuse.
+                    </p>
+                </article>
+
+                <article class="policy-section" aria-labelledby="retention-heading">
+                    <h2 id="retention-heading">Data Retention</h2>
+                    <p>
+                        We retain data only for as long as needed to deliver services, resolve disputes, and satisfy
+                        legal, tax, and accounting obligations. Retention periods depend on data type and regulatory
+                        requirements.
+                    </p>
+                </article>
+
+                <article class="policy-section" aria-labelledby="rights-heading">
+                    <h2 id="rights-heading">User Rights</h2>
+                    <ul>
+                        <li>You may request access to your personal information.</li>
+                        <li>You may request corrections to inaccurate account data.</li>
+                        <li>You may request account deletion, subject to legal retention requirements.</li>
+                        <li>You may opt out of non-essential notifications through app or device settings.</li>
+                    </ul>
+                </article>
+
+                <article class="policy-section" aria-labelledby="children-heading">
+                    <h2 id="children-heading">Children's Privacy</h2>
+                    <p>
+                        {{ $appName }} is not intended for children under 13 years old. We do not knowingly collect
+                        personal data from children under 13. If you believe a child has provided data, contact us so
+                        we can review and delete it when appropriate.
+                    </p>
+                </article>
+
+                <article class="policy-section" aria-labelledby="contact-heading">
+                    <h2 id="contact-heading">Contact Info</h2>
+                    <p>
+                        For privacy questions or requests, contact us at
+                        <a href="mailto:tes.coffee2026@gmail.com">tes.coffee2026@gmail.com</a>.
+                    </p>
+                </article>
+            </section>
+
+            <aside class="policy-callout" aria-label="Policy notice">
+                <strong>No Data Sale Commitment</strong>
+                <p>
+                    TES Coffee Shop does not sell user personal data. We only process data required for app operation,
+                    service quality, and platform compliance.
+                </p>
+            </aside>
+
+            <footer class="policy-footer">
+                <p>
+                    Copyright 2026 TES Coffee Shop. This policy may be updated periodically. Continued use of
+                    the app after updates indicates acceptance of the revised policy.
+                </p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
